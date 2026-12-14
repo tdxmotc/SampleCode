@@ -4,11 +4,11 @@
 
 ## API呼叫頻率限制
 ### 1. Access Token Endpoint(用來取得Access Token)  
-**每個IP來源每分鐘最多呼叫20次**。  
+**每個Client_Id每分鐘最多呼叫20次**。  
 (此限制與API Endpoint呼叫頻率限制為分開計算)
 
 ### 2. API Endpoint(用來取得公共運輸資料)  
-自113年4月29日中午12:00起，**每把API金鑰呼叫次數限制將視會員訂閱的方案而有所不同**，各個方案的存取頻率限制說明請參考<a href="https://tdx.transportdata.tw/pricing" target="_blank">訂閱收費</a>。
+自113年5月起，**每把API金鑰呼叫次數限制將視會員訂閱的方案而有所不同**，各個方案的存取頻率限制說明請參考<a href="https://tdx.transportdata.tw/pricing" target="_blank">訂閱收費</a>。
 
 ## API認證機制
 TDX API皆使用OIDC Client Credentials流程進行身份認證，認證完成後即取得Access Token，將Access Token帶入即可存取TDX API服務。詳細步驟說明如下:
@@ -57,7 +57,7 @@ curl --request POST \
 您可在多個服務內同時使用同一組Client Id和Client Secret取得Access Token，新取得的token不會影響已存在token的有效性或時效性。
      
 提醒您，若每次呼叫API時都重新取得Access Token，此作法將會提升程式端與TDX環境的網路與運算資源的消耗。   
-為了讓平台運算資源能更有效與公平的被使用，**Access Token Endpoint**的存取頻率次數限制為**每個IP來源每分鐘最多呼叫20次**。  
+為了讓平台運算資源能更有效與公平的被使用，**Access Token Endpoint**的存取頻率次數限制為**每個Client_Id每分鐘最多呼叫20次**。  
      
 建議您可在程式端實作Access Token快取機制，方法如下:      
   - 方法1: 程式實作定期自動重新取得Token機制，如程式每4小時或6小時重取一次Access Token，每次呼叫API時皆使用該Token。  
@@ -82,6 +82,3 @@ Accept-Encoding: br,gzip
      
 ### 傳輸加密通訊協定支援狀況  
 由於TLS 1.0與TLS 1.1已被證實具有安全風險，為確保網路連線機制的安全性，TDX API與網站僅支援TLS 1.2(含)以上之傳輸加密協定。  
-TLS與Ciphers支援狀況可參考SSL Labs工具檢測後的結果:  
-
-![image](https://user-images.githubusercontent.com/44422898/198218706-9dc8baf2-d8aa-44af-be4e-261e8f576ccb.png)
